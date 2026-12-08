@@ -482,6 +482,11 @@
                                                         <span class="google-play-maintext">Google Play</span>
                                                     </span>
                                                 </a>
+                                                <button class="btn ride-promo-trigger" id="ride-promo-trigger"
+                                                    type="button" aria-haspopup="dialog"
+                                                    aria-controls="ride-promo-dialog">
+                                                    <i class="fas fa-play" aria-hidden="true"></i> Watch Demo
+                                                </button>
                                             </div>
                                         </div>
                                     </div>
@@ -1395,6 +1400,20 @@
         <span class="close-lightbox">&times;</span>
         <img class="lightbox-content" id="lightbox-img">
     </div>
+
+    <dialog id="ride-promo-dialog" class="ride-promo-dialog" aria-labelledby="ride-promo-title">
+        <div class="ride-promo-dialog-header">
+            <h2 id="ride-promo-title">Ride.ADNU Demo</h2>
+            <button class="ride-promo-close" type="button" aria-label="Close promo video">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <video id="ride-promo-video" class="ride-promo-video" controls playsinline preload="none"
+            aria-label="Ride.ADNU promotional video">
+            <source src="Ride.ADNU/Ride.ADNU_Promo_v3.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+        </video>
+    </dialog>
 
     <script src="script.js"></script>
     <script src="visitor-counter.js"></script>

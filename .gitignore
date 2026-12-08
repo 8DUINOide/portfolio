@@ -21,3 +21,7 @@ Thumbs.db
 
 # Temporary templates
 printable_resume*.html
+
+# Keep only the promo video embedded by the portfolio
+Ride.ADNU/*.mp4
+!Ride.ADNU/Ride.ADNU_Promo_v3.mp4

@@ -584,6 +584,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Play the Ride.ADNU promo in a same-page dialog.
+    const ridePromoTrigger = document.getElementById('ride-promo-trigger');
+    const ridePromoDialog = document.getElementById('ride-promo-dialog');
+    const ridePromoClose = ridePromoDialog?.querySelector('.ride-promo-close');
+    const ridePromoVideo = document.getElementById('ride-promo-video');
+
+    if (ridePromoTrigger && ridePromoDialog && ridePromoVideo) {
+        ridePromoTrigger.addEventListener('click', () => {
+            ridePromoDialog.showModal();
+            const playback = ridePromoVideo.play();
+            if (playback) playback.catch(() => {});
+        });
+
+        ridePromoClose?.addEventListener('click', () => ridePromoDialog.close());
+
+        ridePromoDialog.addEventListener('click', (event) => {
+            if (event.target === ridePromoDialog) ridePromoDialog.close();
+        });
+
+        ridePromoDialog.addEventListener('close', () => {
+            ridePromoVideo.pause();
+            if (Number.isFinite(ridePromoVideo.duration)) ridePromoVideo.currentTime = 0;
+        });
+    }
+
     // Intersection Observer for fade-in animations
     const observerOptions = {
         threshold: 0.1,

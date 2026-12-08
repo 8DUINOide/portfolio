@@ -836,6 +836,29 @@ body {
     transform: translateY(-2px);
 }
 
+.ride-promo-trigger {
+    font-family: var(--font-body);
+    font-weight: 700;
+    background: #ffd43b;
+    color: #173a85;
+    border: 1px solid #e6bd2f;
+    box-shadow: 0 4px 14px rgba(23, 58, 133, 0.16);
+}
+
+.ride-promo-trigger:hover {
+    background: #ffe170;
+    color: #102e70;
+    border-color: #dcb321;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23, 58, 133, 0.2);
+}
+
+.ride-promo-trigger:focus-visible,
+.ride-promo-close:focus-visible {
+    outline: 3px solid #008f8a;
+    outline-offset: 3px;
+}
+
 .action-buttons-container > .appbuilders-widget > a,
 .action-buttons-container > .google-play-cta {
     height: 44px;
@@ -1661,6 +1684,69 @@ footer p {
     transition: opacity 0.3s ease;
 }
 
+.ride-promo-dialog {
+    width: min(1000px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: clamp(14px, 2.2vw, 24px);
+    border: 2px solid #e6bd2f;
+    border-radius: 20px;
+    background: #f8faff;
+    color: #173a85;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+}
+
+.ride-promo-dialog::backdrop {
+    background: rgba(6, 20, 52, 0.78);
+    backdrop-filter: blur(5px);
+}
+
+.ride-promo-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.ride-promo-dialog-header h2 {
+    margin: 0;
+    color: #173a85;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.ride-promo-close {
+    display: grid;
+    flex: 0 0 42px;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #173a85;
+    color: #ffd43b;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ride-promo-close:hover {
+    background: #ffd43b;
+    color: #173a85;
+    transform: scale(1.05);
+}
+
+.ride-promo-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #173a85;
+}
+
 .lightbox.active {
     opacity: 1;
 }
@@ -1857,13 +1943,15 @@ footer p {
     .hero-actions .btn,
     .project-actions .btn,
     .action-buttons-container > .appbuilders-widget,
-    .action-buttons-container > a {
+    .action-buttons-container > a,
+    .action-buttons-container > button {
         width: 100%;
         max-width: none;
         flex: 0 0 auto;
     }
 
-    .action-buttons-container > a {
+    .action-buttons-container > a,
+    .action-buttons-container > button {
         display: flex !important;
         align-items: center;
         justify-content: center;
@@ -2904,7 +2992,8 @@ footer p {
     }
 
     .action-buttons-container > .appbuilders-widget,
-    .action-buttons-container > a {
+    .action-buttons-container > a,
+    .action-buttons-container > button {
         width: 100%;
         flex: none;
         min-width: 0;
@@ -2926,10 +3015,15 @@ footer p {
         line-height: 1.1;
     }
 
-    .action-buttons-container > a {
+    .action-buttons-container > a,
+    .action-buttons-container > button {
         height: 56px !important;
         min-height: 56px !important;
         box-sizing: border-box;
+    }
+
+    .action-buttons-container > .ride-promo-trigger {
+        grid-column: 1 / -1;
     }
 
     .action-buttons-container .google-play-cta {
