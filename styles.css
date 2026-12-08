@@ -860,11 +860,18 @@ body {
 }
 
 .action-buttons-container > .appbuilders-widget > a,
-.action-buttons-container > .google-play-cta {
-    height: 44px;
-    min-height: 44px;
+.action-buttons-container > .google-play-cta,
+.action-buttons-container > .ride-promo-trigger {
+    height: 52px;
+    min-height: 52px;
     align-items: center;
     box-sizing: border-box;
+}
+
+.action-buttons-container > .google-play-cta,
+.action-buttons-container > .ride-promo-trigger {
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .google-play-icon {
@@ -3024,6 +3031,7 @@ footer p {
 
     .action-buttons-container > .ride-promo-trigger {
         grid-column: 1 / -1;
+        padding: 6px 8px;
     }
 
     .action-buttons-container .google-play-cta {
