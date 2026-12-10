@@ -813,6 +813,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // Expose showNotification globally
     window.showNotification = showNotification;
 
+    // Flip the offline account card to its compact Ride.ADNU overview.
+    const accountFlipInner = document.getElementById('ride-account-flip-inner');
+    if (accountFlipInner) {
+        const accountFront = document.getElementById('ride-account-front');
+        const accountBack = document.getElementById('ride-account-back');
+
+        accountFlipInner.querySelectorAll('[data-account-flip]').forEach(button => {
+            button.addEventListener('click', () => {
+                const showAbout = !accountFlipInner.classList.contains('is-flipped');
+                const currentFace = showAbout ? accountFront : accountBack;
+                const nextFace = showAbout ? accountBack : accountFront;
+
+                accountFlipInner.classList.toggle('is-flipped', showAbout);
+                nextFace.removeAttribute('inert');
+                nextFace.setAttribute('aria-hidden', 'false');
+                currentFace.setAttribute('inert', '');
+                currentFace.setAttribute('aria-hidden', 'true');
+                nextFace.querySelector('[data-account-flip]').focus();
+            });
+        });
+    }
+
     // Interactive Exhibit Demo Accounts Console
     const accountTabs = document.querySelectorAll('.account-tab');
     const accountDetails = document.querySelectorAll('.account-details');

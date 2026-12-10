@@ -306,10 +306,18 @@
 
                             <div class="thesis-app-showcase">
 
-                                <div class="test-accounts-card">
-                                    <div class="card-header">
-                                        <h6><i class="fas fa-key"></i> Offline Test Accounts</h6>
-                                    </div>
+                                <div class="account-card-flip">
+                                    <div class="account-card-flip-inner" id="ride-account-flip-inner">
+                                        <div class="account-card-flip-face account-card-flip-front" id="ride-account-front">
+                                            <div class="test-accounts-card">
+                                                <div class="card-header">
+                                                    <h6><i class="fas fa-key"></i> Offline Test Accounts</h6>
+                                                    <button class="account-card-flip-toggle" type="button"
+                                                        data-account-flip aria-label="About Ride.ADNU"
+                                                        title="About Ride.ADNU" aria-controls="ride-account-back">
+                                                        <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                                    </button>
+                                                </div>
 
 
 
@@ -415,12 +423,52 @@
                                         </div>
                                     </div>
 
-                                    <div class="account-tabs"
-                                        style="border-top: 1px solid var(--border-color); border-bottom: none;">
-                                        <button class="account-tab active" data-role="operator">Operator</button>
-                                        <button class="account-tab" data-role="driver">Driver</button>
-                                        <button class="account-tab" data-role="parent">Parent</button>
-                                        <button class="account-tab" data-role="student">Student</button>
+                                                <div class="account-tabs"
+                                                    style="border-top: 1px solid var(--border-color); border-bottom: none;">
+                                                    <button class="account-tab active" data-role="operator">Operator</button>
+                                                    <button class="account-tab" data-role="driver">Driver</button>
+                                                    <button class="account-tab" data-role="parent">Parent</button>
+                                                    <button class="account-tab" data-role="student">Student</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <section class="account-card-flip-face account-card-flip-back test-accounts-card"
+                                            id="ride-account-back" aria-label="About Ride.ADNU" aria-hidden="true" inert>
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-route" aria-hidden="true"></i> About Ride.ADNU</h6>
+                                                <button class="account-card-flip-toggle" type="button"
+                                                    data-account-flip aria-label="Back to offline test accounts"
+                                                    title="Back to offline test accounts" aria-controls="ride-account-front">
+                                                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                                </button>
+                                            </div>
+                                            <div class="ride-about-content">
+                                                <p class="ride-about-lead">A real-time student shuttle monitoring and tracking system for the Ateneo de Naga University community.</p>
+                                                <ul class="ride-about-features">
+                                                    <li>
+                                                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                                                        <span><strong>Live shuttle tracking</strong> Follow shuttle locations on a Mapbox-integrated map.</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fas fa-fingerprint" aria-hidden="true"></i>
+                                                        <span><strong>Verified boarding</strong> ESP32-based RFID and fingerprint scans record boarding and alighting.</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fas fa-bell" aria-hidden="true"></i>
+                                                        <span><strong>Instant updates</strong> Push alerts share shuttle arrivals and student boarding status.</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fas fa-users" aria-hidden="true"></i>
+                                                        <span><strong>Role-based tools</strong> Dashboards and secure messaging for students, parents, drivers, and operators.</span>
+                                                    </li>
+                                                    <li>
+                                                        <i class="fas fa-wallet" aria-hidden="true"></i>
+                                                        <span><strong>Fee ledger</strong> A built-in mock credit and payment system supports shuttle fee management.</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </section>
                                     </div>
                                 </div>
                             </div>

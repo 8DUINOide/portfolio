@@ -2345,6 +2345,108 @@ footer p {
     box-shadow: 0 16px 40px rgba(112, 0, 255, 0.05);
 }
 
+.account-card-flip {
+    width: 100%;
+    perspective: 1200px;
+}
+
+.account-card-flip-inner {
+    display: grid;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.account-card-flip-inner.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.account-card-flip-face {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.account-card-flip-back {
+    display: flex;
+    flex-direction: column;
+    transform: rotateY(180deg);
+}
+
+.account-card-flip-toggle {
+    display: inline-flex;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.account-card-flip-toggle:hover,
+.account-card-flip-toggle:focus-visible {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background: var(--tab-hover-bg);
+}
+
+.account-card-flip-toggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.ride-about-content {
+    padding: 16px;
+}
+
+.ride-about-lead {
+    margin: 0 0 14px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.ride-about-features {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ride-about-features li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    align-items: start;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.4;
+}
+
+.ride-about-features li > i {
+    margin-top: 2px;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+.ride-about-features strong {
+    color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-card-flip-inner {
+        transition: none;
+    }
+}
+
 .card-header {
     background: var(--card-header-bg);
     border-bottom: 1px solid var(--border-color);
